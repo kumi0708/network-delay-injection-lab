@@ -1,0 +1,17 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>通信遅延ラボ | Network Delay Injection Lab</title><link rel="stylesheet" href="lab.css"></head><body><main>
+<header><div class="stamp"><b>◆ NETWORK / DIAGNOSTICS</b><span>SIMULATION ONLY</span></div><h1>通信遅延ラボ</h1><p>同じ位置データを、正常回線と遅延を入れた回線に送る。どこで止まり、どこで巻き戻るか見比べよう。</p></header>
+<section class="controls" aria-label="回線設定"><label class="preset">プリセット<select id="preset"><option value="reorder">順序が逆転する</option><option value="delay">固定で500 ms遅れる</option><option value="loss">30%の信号が欠ける</option><option value="clean">正常回線</option><option value="custom" disabled>カスタム</option></select></label>
+<label>基本遅延 <output id="delay-value"></output><input id="delay" type="range" min="0" max="1500" step="10" value="300"></label>
+<label>揺れ（ジッター） <output id="jitter-value"></output><input id="jitter" type="range" min="0" max="600" step="10" value="280"></label>
+<label>欠落率 <output id="loss-value"></output><input id="loss" type="range" min="0" max="100" step="1" value="0"></label>
+<div class="buttons"><button id="play">再生</button><button id="step">次のイベント</button><button id="jump">逆転を見る</button><button id="end">結果へ</button><button id="reset">先頭に戻る</button><label class="toggle"><input type="checkbox" id="protect">古い信号を捨てる</label></div></section>
+<div class="readbar"><output id="clock"></output><span>100 ms間隔 / 81件 / 同じ入力で再現</span></div>
+<section class="views" aria-label="受信位置の比較">
+<figure><figcaption><b>01 / 正常回線</b><span>遅延なし</span></figcaption><svg id="clean" viewBox="0 0 430 220" role="img" aria-label="正常回線で受信した位置"></svg><footer id="clean-pos"></footer></figure>
+<figure><figcaption><b>02 / 障害あり</b><span>位置差を丸印で比較</span></figcaption><svg id="fault" viewBox="0 0 430 220" role="img" aria-label="遅延回線で受信した位置"></svg><footer id="fault-pos"></footer></figure>
+</section>
+<label class="seek">再生位置<input id="seek" type="range" min="0" max="10100" step="1" value="0"></label>
+<section class="stats" aria-label="障害回線の集計"><div>受信 / 保留 / 欠落<output id="counts"></output></div><div>順序逆転 / 破棄<output id="old"></output></div><div>遅延の中央値 / P95<output id="latency"></output></div></section>
+<section class="panel"><h2>受信・欠落ログ <small>直近7件</small></h2><ol id="log" aria-label="通信イベントのログ"></ol></section>
+<section class="tips"><b>試し方</b><p>「順序が逆転する」で「逆転を見る」。ログの「逆転」は新しい信号の後に古い信号が届いた印。「古い信号を捨てる」をオンにすると、同じ時点に止めたまま、受信結果を比べられる。</p><p>すべてブラウザ内の模擬通信。端末やSABERAの実際の通信は遅くならない。<a href="https://github.com/kumi0708/network-delay-injection-lab#readme">GitHub・技術図解 ↗</a></p></section>
+</main><script type="module" src="lab.mjs"></script></body></html>
